@@ -2,7 +2,6 @@ package org.achymake.capture.handlers;
 
 import org.achymake.capture.Capture;
 import org.achymake.capture.data.Message;
-import org.bukkit.attribute.Attribute;
 import org.bukkit.configuration.file.FileConfiguration;
 import org.bukkit.entity.*;
 
@@ -34,12 +33,9 @@ public class EntityHandler {
             } else return null;
         } else return null;
     }
-    public String getScale(Entity entity) {
-        if (entity instanceof LivingEntity livingEntity) {
-            var scale = livingEntity.getAttribute(Attribute.SCALE);
-            if (scale != null) {
-                return getMessage().getFormatted(scale.getBaseValue());
-            } else return null;
+    public String getFrogVariant(Entity entity) {
+        if (entity instanceof Frog frog) {
+            return getMessage().toTitleCase(frog.getVariant().name());
         } else return null;
     }
     public String getHealth(Entity entity) {

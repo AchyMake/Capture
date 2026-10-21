@@ -1,12 +1,14 @@
 name: Capture
 version: '${project.version}'
 main: org.achymake.capture.Capture
-api-version: '26.2'
+api-version: '26.3'
 prefix: '${project.name}'
 load: STARTUP
 author: AchyMake
 description: '${project.description}'
 website: '${project.url}'
+depend:
+  - WorldGuard
 commands:
   capture:
     description: capture command
@@ -16,6 +18,9 @@ commands:
 permissions:
   capture.command.capture:
     description: capture command
+    default: op
+  capture.command.capture.reload:
+    description: capture reload command
     default: op
   capture.event.capture:
     description: allows to capture all entity
@@ -216,6 +221,9 @@ permissions:
     default: op
   capture.event.capture.strider:
     description: allows to capture strider
+    default: op
+  capture.event.capture.sulfur_cube:
+    description: allows to capture sulfur cube
     default: op
   capture.event.capture.tadpole:
     description: allows to capture tadpole

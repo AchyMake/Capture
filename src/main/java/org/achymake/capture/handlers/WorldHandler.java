@@ -17,6 +17,9 @@ public class WorldHandler {
     private FileConfiguration getConfig() {
         return getInstance().getConfig();
     }
+    private WorldGuard getWorldGuard() {
+        return WorldGuard.getInstance();
+    }
     private boolean isAllowed(ApplicableRegionSet applicableRegionSet) {
         for(var regionIn : applicableRegionSet) {
             var flag =  regionIn.getFlag(getInstance().getFlag());
@@ -44,8 +47,5 @@ public class WorldHandler {
                 } else return true;
             } else return false;
         } else return false;
-    }
-    private WorldGuard getWorldGuard() {
-        return WorldGuard.getInstance();
     }
 }

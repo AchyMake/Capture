@@ -72,6 +72,10 @@ public class MaterialHandler {
                 if (color != null) {
                     stringList.add(getMessage().addColor("&9Color&f: " + color));
                 }
+                var variant = getEntityHandler().getFrogVariant(entity);
+                if (variant != null) {
+                    stringList.add(getMessage().addColor("&9Variant&f: " + variant));
+                }
                 eggMeta.setLore(stringList);
                 egg.setItemMeta(eggMeta);
                 return egg;
